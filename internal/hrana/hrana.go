@@ -13,6 +13,7 @@ import (
 	"context"
 	"encoding/base64"
 	"encoding/json"
+	jsonv2 "encoding/json/v2"
 	"errors"
 	"fmt"
 	"io"
@@ -391,7 +392,7 @@ func (c *Client) Execute(ctx context.Context, statement string, args []any) (*Re
 		encodedArgs[i] = v
 	}
 
-	body, err := json.Marshal(pipelineRequest{
+	body, err := jsonv2.Marshal(pipelineRequest{
 		Baton: nil,
 		Requests: []request{
 			{Type: "execute", Stmt: &stmt{
@@ -401,7 +402,7 @@ func (c *Client) Execute(ctx context.Context, statement string, args []any) (*Re
 			}},
 			{Type: "close"},
 		},
-	})
+	}, json.DefaultOptionsV1())
 	if err != nil {
 		return nil, &Error{Op: "encode", Detail: "cannot encode the request"}
 	}
@@ -476,7 +477,7 @@ func (c *Client) Execute(ctx context.Context, statement string, args []any) (*Re
 	}
 
 	var decoded pipelineResponse
-	if err := json.Unmarshal(raw, &decoded); err != nil {
+	if err := jsonv2.Unmarshal(raw, &decoded, json.DefaultOptionsV1()); err != nil {
 		return nil, &Error{Op: "decode", Detail: "the response is not valid JSON"}
 	}
 	if decoded.Baton != nil {
@@ -725,7 +726,7 @@ func jsonString(raw json.RawMessage, what string) (string, error) {
 		return "", &Error{Op: "decode", Detail: what + " must be a JSON string"}
 	}
 	var s string
-	if err := json.Unmarshal(trimmed, &s); err != nil {
+	if err := jsonv2.Unmarshal(trimmed, &s, json.DefaultOptionsV1()); err != nil {
 		return "", &Error{Op: "decode", Detail: what + " must be a JSON string"}
 	}
 	return s, nil
@@ -738,7 +739,7 @@ func jsonFloat(raw json.RawMessage, what string) (float64, error) {
 		return 0, &Error{Op: "decode", Detail: what + " must be a JSON number"}
 	}
 	var f float64
-	if err := json.Unmarshal(trimmed, &f); err != nil {
+	if err := jsonv2.Unmarshal(trimmed, &f, json.DefaultOptionsV1()); err != nil {
 		return 0, &Error{Op: "decode", Detail: what + " must be a finite JSON number"}
 	}
 	return f, nil
@@ -754,7 +755,7 @@ func jsonUint(raw json.RawMessage, name string) (uint64, error) {
 		return 0, &Error{Op: "decode", Detail: name + " must be a non-negative JSON integer"}
 	}
 	var n uint64
-	if err := json.Unmarshal(trimmed, &n); err != nil {
+	if err := jsonv2.Unmarshal(trimmed, &n, json.DefaultOptionsV1()); err != nil {
 		return 0, &Error{Op: "decode", Detail: name + " must be a non-negative JSON integer"}
 	}
 	return n, nil
@@ -812,7 +813,7 @@ func decodeColumns(raw json.RawMessage, max int) ([]Column, error) {
 		return nil, &Error{Op: "decode", Detail: "cols must be an array"}
 	}
 	var entries []wireColumn
-	if err := json.Unmarshal(trimmed, &entries); err != nil {
+	if err := jsonv2.Unmarshal(trimmed, &entries, json.DefaultOptionsV1()); err != nil {
 		return nil, &Error{Op: "decode", Detail: "cols is malformed"}
 	}
 	if len(entries) > max {
@@ -859,7 +860,7 @@ func decodeRows(raw json.RawMessage, columns int, limits Limits) ([][]Value, err
 		return nil, &Error{Op: "decode", Detail: "rows must be an array"}
 	}
 	var entries []json.RawMessage
-	if err := json.Unmarshal(trimmed, &entries); err != nil {
+	if err := jsonv2.Unmarshal(trimmed, &entries, json.DefaultOptionsV1()); err != nil {
 		return nil, &Error{Op: "decode", Detail: "rows is malformed"}
 	}
 	if len(entries) > limits.MaxRows {
@@ -872,7 +873,7 @@ func decodeRows(raw json.RawMessage, columns int, limits Limits) ([][]Value, err
 			return nil, &Error{Op: "decode", Detail: "a row must be an array"}
 		}
 		var cells []cell
-		if err := json.Unmarshal(body, &cells); err != nil {
+		if err := jsonv2.Unmarshal(body, &cells, json.DefaultOptionsV1()); err != nil {
 			return nil, &Error{Op: "decode", Detail: "a row is malformed"}
 		}
 		if len(cells) != columns {

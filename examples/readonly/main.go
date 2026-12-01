@@ -13,6 +13,8 @@ package main
 import (
 	"context"
 	"encoding/json"
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"flag"
 	"fmt"
 	"io"
@@ -74,10 +76,14 @@ func run() error {
 	if err := db.Get(ctx, rec); err != nil {
 		return err
 	}
-	data, err := json.MarshalIndent(rec.Data(), "", "  ")
+	data, err := formatRecordData(rec.Data())
 	if err != nil {
 		return err
 	}
 	fmt.Println(string(data))
 	return nil
+}
+
+func formatRecordData(value any) ([]byte, error) {
+	return jsonv2.Marshal(value, json.DefaultOptionsV1(), jsontext.WithIndent("  "))
 }

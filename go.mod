@@ -3,9 +3,9 @@ module github.com/dal-go/dalgo2libsql
 go 1.27.0
 
 require (
-	github.com/dal-go/dalgo v0.105.3
-	github.com/dal-go/dalgo2sql v0.32.15
-	github.com/dal-go/dalgo2sqlite v0.6.12
+	github.com/dal-go/dalgo v0.105.4
+	github.com/dal-go/dalgo2sql v0.32.16
+	github.com/dal-go/dalgo2sqlite v0.6.13
 	github.com/dal-go/record v0.1.6-0.20261201094123-a7001b3b931a
 	modernc.org/sqlite v1.64.0
 )

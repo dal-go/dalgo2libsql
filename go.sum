@@ -8,10 +8,10 @@ github.com/cockroachdb/cockroach-go/v2 v2.2.0 h1:/5znzg5n373N/3ESjHF5SMLxiW4RKB0
 github.com/cockroachdb/cockroach-go/v2 v2.2.0/go.mod h1:u3MiKYGupPPjkn3ozknpMUpxPaNLTFWAya419/zv6eI=
 github.com/dal-go/dalgo v0.105.5 h1:hFEeasc7vlawibZ9i3tE3bcOXMCoIAN7JaGP9qU80+I=
 github.com/dal-go/dalgo v0.105.5/go.mod h1:phnBOlB2WTlOf3wcRp6YC/h8nX4X/F39M+EquXZSJLw=
-github.com/dal-go/dalgo2sql v0.32.17 h1:5IaFLUmAxCtbkekXtHMBKB/zNLfwF0Wl/tnqEaiiDYE=
-github.com/dal-go/dalgo2sql v0.32.17/go.mod h1:/fZYctE2H2I+CokOPsylZ9aGn86hLJPhclK7zbKMUIA=
-github.com/dal-go/dalgo2sqlite v0.6.14 h1:pWxESeSM1crRgs31JuCLdaYNj2ru6qw5+QxD6S5wSM4=
-github.com/dal-go/dalgo2sqlite v0.6.14/go.mod h1:prhOkEYOiPX1Hk0dT1UZ/Sn3qx7V2R6G6/FgpW1PXTM=
+github.com/dal-go/dalgo2sql v0.32.18 h1:V6VnVcwbfyZhR1H4c28pzV6DFSaEhMRFTkZZECTnJ+4=
+github.com/dal-go/dalgo2sql v0.32.18/go.mod h1:yLGqhOlDINXdD5ENsehbNIsMuHdek/8spyt2NAx0WDM=
+github.com/dal-go/dalgo2sqlite v0.6.15 h1:Lx3oPh0pkTC+XgJvz3v3oaEWUdaZYAtVyQ7eLyVTTSE=
+github.com/dal-go/dalgo2sqlite v0.6.15/go.mod h1:DOWa1Uw7qOrUBfGcou+bfw/MAUbzCzMgoHd+cmg3uKM=
 github.com/dal-go/record v0.1.6-0.20261201094123-a7001b3b931a h1:2Nx+YDFp67QSudMeLX/W/G5tWrP1tk5+H7ANR4pdK3E=
 github.com/dal-go/record v0.1.6-0.20261201094123-a7001b3b931a/go.mod h1:8yuL/qjLpoIv+SGjw9MHcZFv5VRAq5+4sWCqmpC0iVM=
 github.com/dustin/go-humanize v1.1.0 h1:dbKTrvD0klcbBV/h4AWJdMuZogJACoMlvWIWZ5b2xWg=

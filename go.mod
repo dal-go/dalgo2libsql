@@ -4,8 +4,8 @@ go 1.27.0
 
 require (
 	github.com/dal-go/dalgo v0.105.5
-	github.com/dal-go/dalgo2sql v0.32.17
-	github.com/dal-go/dalgo2sqlite v0.6.14
+	github.com/dal-go/dalgo2sql v0.32.18
+	github.com/dal-go/dalgo2sqlite v0.6.15
 	github.com/dal-go/record v0.1.6-0.20261201094123-a7001b3b931a
 	modernc.org/sqlite v1.64.0
 )

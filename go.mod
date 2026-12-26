@@ -3,7 +3,7 @@ module github.com/dal-go/dalgo2libsql
 go 1.27.0
 
 require (
-	github.com/dal-go/dalgo v0.105.5
+	github.com/dal-go/dalgo v0.105.6
 	github.com/dal-go/dalgo2sql v0.32.18
 	github.com/dal-go/dalgo2sqlite v0.6.15
 	github.com/dal-go/record v0.1.6-0.20261201094123-a7001b3b931a
@@ -11,7 +11,7 @@ require (
 )
 
 require (
-	github.com/RoaringBitmap/roaring/v2 v2.34.0 // indirect
+	github.com/RoaringBitmap/roaring/v2 v2.36.0 // indirect
 	github.com/bits-and-blooms/bitset v1.29.0 // indirect
 	github.com/dustin/go-humanize v1.1.0 // indirect
 	github.com/georgysavva/scany/v2 v2.1.4 // indirect

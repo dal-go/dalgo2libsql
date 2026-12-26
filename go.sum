@@ -8,8 +8,8 @@ github.com/cockroachdb/cockroach-go/v2 v2.2.0 h1:/5znzg5n373N/3ESjHF5SMLxiW4RKB0
 github.com/cockroachdb/cockroach-go/v2 v2.2.0/go.mod h1:u3MiKYGupPPjkn3ozknpMUpxPaNLTFWAya419/zv6eI=
 github.com/dal-go/dalgo v0.105.6 h1:m1eB3fvyy6Sz9cslJrGBEHUbl+kFgwCFCjeIjYzS+Lc=
 github.com/dal-go/dalgo v0.105.6/go.mod h1:s3uj6ja8Le+eR5ijVKVboWF2WkusLOeASGNboZkup2k=
-github.com/dal-go/dalgo2sql v0.32.18 h1:V6VnVcwbfyZhR1H4c28pzV6DFSaEhMRFTkZZECTnJ+4=
-github.com/dal-go/dalgo2sql v0.32.18/go.mod h1:yLGqhOlDINXdD5ENsehbNIsMuHdek/8spyt2NAx0WDM=
+github.com/dal-go/dalgo2sql v0.32.19 h1:Lg+WMezTY4tyOTuiDCw2gougjFlTWZfjOc1nbm3plK8=
+github.com/dal-go/dalgo2sql v0.32.19/go.mod h1:9UaDNcyttrKFL8jqQcNwrVvCYrPfFTbNkBJQ6Ar98OI=
 github.com/dal-go/dalgo2sqlite v0.6.15 h1:Lx3oPh0pkTC+XgJvz3v3oaEWUdaZYAtVyQ7eLyVTTSE=
 github.com/dal-go/dalgo2sqlite v0.6.15/go.mod h1:DOWa1Uw7qOrUBfGcou+bfw/MAUbzCzMgoHd+cmg3uKM=
 github.com/dal-go/record v0.1.6-0.20261201094123-a7001b3b931a h1:2Nx+YDFp67QSudMeLX/W/G5tWrP1tk5+H7ANR4pdK3E=

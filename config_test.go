@@ -188,3 +188,24 @@ func TestNewDBRefusesUnsafeHeaders(t *testing.T) {
 		t.Fatal("an unsafe header was accepted")
 	}
 }
+
+func TestCancelledContextPrecedesURLValidation(t *testing.T) {
+	ctx, cancel := context.WithCancel(t.Context())
+	cancel()
+	if db, err := NewDB(ctx, Config{}); db != nil || !errors.Is(err, context.Canceled) {
+		t.Fatalf("NewDB() = %v, %v, want cancellation", db, err)
+	}
+}
+
+func TestBaseURLBoundaries(t *testing.T) {
+	for _, raw := range []string{"https://bad%host", "https://example.org/db/", "https://example.org/café", "http://localhost.example.org", "http://localhost."} {
+		if u, err := normalizeURL(raw, true); u != nil || !errors.Is(err, ErrUnsafeTarget) {
+			t.Errorf("normalizeURL(%q) = %v, %v", raw, u, err)
+		}
+	}
+	for _, raw := range []string{"http://LOCALHOST/db", "http://[::1]/db", "http://127.0.0.1/db"} {
+		if u, err := normalizeURL(raw, true); err != nil || u == nil || u.Path != "/db" {
+			t.Errorf("normalizeURL(%q) = %v, %v", raw, u, err)
+		}
+	}
+}
